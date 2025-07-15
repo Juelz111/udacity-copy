@@ -64,7 +64,7 @@ doc_assistant_project/
 
 1. Clone the repository:
 ```bash
-cd /Users/gp/GolangProjects/doc_assistant_project
+cd <repository_path>
 ```
 
 2. Create a virtual environment:

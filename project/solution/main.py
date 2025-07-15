@@ -1,8 +1,3 @@
-"""
-Main entry point for the Document Assistant
-This is where the magic happens! 🎩✨
-"""
-
 import os
 import sys
 from datetime import datetime
