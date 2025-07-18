@@ -4,11 +4,11 @@ from langgraph.graph.message import add_messages
 from langchain_core.messages import BaseMessage, HumanMessage, AIMessage, SystemMessage
 import re
 
-from src.schemas import (
+from schemas import (
     UserIntent, ConversationTurn, SessionState,
     AnswerResponse, SummarizationResponse, CalculationResponse
 )
-from src.prompts import get_intent_classification_prompt, get_chat_prompt_template
+from prompts import get_intent_classification_prompt, get_chat_prompt_template
 
 
 class AgentState(TypedDict):
