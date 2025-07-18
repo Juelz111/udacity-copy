@@ -12,7 +12,7 @@ class DocumentChunk(BaseModel):
 
 # TODO: Implement the AnswerResponse schema for structured Q&A responses.
 # This schema should include fields for the question, answer, sources, confidence, and timestamp.
-# Refer to INSTRUCTIONS.md Task 1.1 for detailed field requirements.
+# Refer to README.md Task 1.1 for detailed field requirements.
 class AnswerResponse(BaseModel):
     """Structured response for Q&A tasks - TO BE IMPLEMENTED"""
     pass
@@ -37,7 +37,7 @@ class CalculationResponse(BaseModel):
 
 # TODO: Implement the UserIntent schema for intent classification.
 # This schema should include fields for intent_type, confidence, and reasoning.
-# Refer to INSTRUCTIONS.md Task 1.2 for detailed field requirements.
+# Refer to README.md Task 1.2 for detailed field requirements.
 class UserIntent(BaseModel):
     """User intent classification - TO BE IMPLEMENTED"""
     pass

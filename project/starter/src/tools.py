@@ -30,7 +30,7 @@ class ToolLogger:
 
 # TODO: Implement the calculator tool using the @tool decorator.
 # This tool should safely evaluate mathematical expressions and log its usage.
-# Refer to INSTRUCTIONS.md Task 4.1 for detailed implementation requirements.
+# Refer to README.md Task 4.1 for detailed implementation requirements.
 def create_calculator_tool(logger: ToolLogger):
     """
     Creates a calculator tool - TO BE IMPLEMENTED

@@ -3,7 +3,7 @@ from langchain.prompts.chat import SystemMessagePromptTemplate, HumanMessageProm
 
 # TODO: Implement the intent classification prompt.
 # This prompt should help the LLM classify user intents into qa, summarization, calculation, or unknown.
-# Refer to INSTRUCTIONS.md Task 3.1 for detailed implementation requirements.
+# Refer to README.md Task 3.1 for detailed implementation requirements.
 def get_intent_classification_prompt() -> PromptTemplate:
     """
     Get the intent classification prompt template - TO BE IMPLEMENTED
@@ -129,7 +129,7 @@ Present the calculation clearly with all steps shown.
 
 # TODO: Implement the chat prompt template function.
 # This function should return appropriate prompts based on the intent type.
-# Refer to INSTRUCTIONS.md Task 3.2 for detailed implementation requirements.
+# Refer to README.md Task 3.2 for detailed implementation requirements.
 def get_chat_prompt_template(intent_type: str) -> ChatPromptTemplate:
     """
     Get the appropriate chat prompt template based on intent - TO BE IMPLEMENTED

@@ -12,7 +12,7 @@ from prompts import get_intent_classification_prompt, get_chat_prompt_template
 
 # The AgentState class is already implemented for you. 
 # Study the structure to understand how state flows through the LangGraph workflow.
-# See INSTRUCTIONS.md Task 2.1 for detailed explanations of each property.
+# See README.md Task 2.1 for detailed explanations of each property.
 class AgentState(TypedDict):
     """
     The agent state object
@@ -40,7 +40,7 @@ class AgentState(TypedDict):
 
 # TODO: Implement the classify_intent function.
 # This function should classify the user's intent and set the next step in the workflow.
-# Refer to INSTRUCTIONS.md Task 2.2 for detailed implementation requirements.
+# Refer to README.md Task 2.2 for detailed implementation requirements.
 def classify_intent(state: AgentState, llm) -> AgentState:
     """
     Classify user intent - TO BE IMPLEMENTED
@@ -317,14 +317,14 @@ User request: {state["user_input"]}
 
     # TODO: Complete the calculation_agent function.
     # Generate a structured response that includes the expression and step-by-step explanation.
-    # Refer to INSTRUCTIONS.md Task 2.3 for detailed implementation requirements.
+    # Refer to README.md Task 2.3 for detailed implementation requirements.
     
     # Your implementation here
     pass
 
 # TODO: Implement the update_memory function.
 # This function updates the conversation history and manages the state after each interaction.
-# Refer to INSTRUCTIONS.md Task 2.4 for detailed implementation requirements.
+# Refer to README.md Task 2.4 for detailed implementation requirements.
 def update_memory(state: AgentState) -> AgentState:
     """
     Update conversation memory - TO BE IMPLEMENTED
@@ -341,7 +341,7 @@ def should_continue(state: AgentState) -> Literal["qa_agent", "summarization_age
 
 # TODO: Implement the create_workflow function.
 # This function creates the LangGraph workflow that coordinates all the agents.
-# Refer to INSTRUCTIONS.md Task 2.5 for detailed implementation requirements and the graph structure.
+# Refer to README.md Task 2.5 for detailed implementation requirements and the graph structure.
 def create_workflow(llm, tools):
     """
     Creates the LangGraph workflow - TO BE IMPLEMENTED
