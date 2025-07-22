@@ -23,7 +23,6 @@ def print_help():
     print("  /help     - Show this help message")
     print("  /history  - Show conversation history")
     print("  /docs     - List available documents")
-    print("  /logs     - Export tool usage logs")
     print("  /quit     - Exit the assistant")
     print("\nExample queries:")
     print("  - What's the total amount in invoice INV-001?")
@@ -143,11 +142,6 @@ def main():
                 continue
             elif user_input.lower() == "/docs":
                 list_documents(assistant)
-                continue
-            elif user_input.lower() == "/logs":
-                log_file = f"logs/tool_usage_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-                assistant.export_logs(log_file)
-                print(f"LOGS EXPORTED TO {log_file}", color='blue')
                 continue
             
             # Process the message

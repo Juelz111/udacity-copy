@@ -34,7 +34,7 @@ class DocumentAssistant:
         
         # Initialize components
         self.retriever = SimulatedRetriever()
-        self.tool_logger = ToolLogger()
+        self.tool_logger = ToolLogger(logs_dir="./logs")
         self.tools = get_all_tools(self.retriever, self.tool_logger)
         
         # Create workflow
@@ -65,6 +65,14 @@ class DocumentAssistant:
                 document_context=[]
             )
             print(f"Started new session {session_id}")
+
+
+        # Create a new ToolLogger with session-specific logging
+        self.tool_logger = ToolLogger(logs_dir="./logs", session_id=session_id)
+        self.tools = get_all_tools(self.retriever, self.tool_logger)
+
+        # Recreate workflow with new tools
+        self.workflow = create_workflow(self.llm, self.tools)
         
         return session_id
     
