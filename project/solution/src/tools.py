@@ -12,10 +12,24 @@ from datetime import datetime
 
 
 class ToolLogger:
-    """Logs tool usage"""
-    def __init__(self):
+    """Logs tool usage with automatic persistence"""
+
+    def __init__(self, logs_dir: str = "./logs", session_id: str = None):
         self.logs = []
-    
+        self.logs_dir = logs_dir
+        self.session_id = session_id
+
+        # Make sure logs directory exists
+        import os
+        os.makedirs(logs_dir, exist_ok=True)
+
+        # Create session-specific log file if session_id provided
+        if session_id:
+            self.log_file = os.path.join(logs_dir, f"session_{session_id}.json")
+        else:
+            timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+            self.log_file = os.path.join(logs_dir, f"tool_usage_{timestamp}.json")
+
     def log_tool_use(self, tool_name: str, input_data: Dict[str, Any], output: Any):
         log_entry = {
             "timestamp": datetime.now().isoformat(),
@@ -24,11 +38,22 @@ class ToolLogger:
             "output": str(output),
         }
         self.logs.append(log_entry)
+
+        # Automatically save to persistent file
+        self._auto_save()
         return log_entry
-    
+
+    def _auto_save(self):
+        """Automatically save logs to persistent file"""
+        try:
+            with open(self.log_file, 'w') as f:
+                json.dump(self.logs, f, indent=2)
+        except Exception as e:
+            print(f"Warning: Failed to auto-save logs: {e}")
+
     def get_logs(self) -> List[Dict[str, Any]]:
         return self.logs
-    
+
     def save_logs(self, filepath: str):
         with open(filepath, 'w') as f:
             json.dump(self.logs, f, indent=2)

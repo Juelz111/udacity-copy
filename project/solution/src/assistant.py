@@ -6,11 +6,11 @@ import uuid
 
 from langchain_openai import ChatOpenAI
 
-from src.schemas import SessionState, ConversationTurn
-from src.retrieval import SimulatedRetriever
-from src.tools import get_all_tools, ToolLogger
-from src.agent import create_workflow, AgentState
-from src.prompts import MEMORY_SUMMARY_PROMPT
+from schemas import SessionState, ConversationTurn
+from retrieval import SimulatedRetriever
+from tools import get_all_tools, ToolLogger
+from agent import create_workflow, AgentState
+from prompts import MEMORY_SUMMARY_PROMPT
 
 
 class DocumentAssistant:
@@ -34,7 +34,7 @@ class DocumentAssistant:
         
         # Initialize components
         self.retriever = SimulatedRetriever()
-        self.tool_logger = ToolLogger()
+        self.tool_logger = ToolLogger(logs_dir="./logs")
         self.tools = get_all_tools(self.retriever, self.tool_logger)
         
         # Create workflow
@@ -65,7 +65,14 @@ class DocumentAssistant:
                 document_context=[]
             )
             print(f"Started new session {session_id}")
-        
+
+        # Create a new ToolLogger for the new sessions
+        self.tool_logger = ToolLogger(logs_dir="./logs", session_id=session_id)
+        self.tools = get_all_tools(self.retriever, self.tool_logger)
+
+        # Recreate workflow
+        self.workflow = create_workflow(self.llm, self.tools)
+
         return session_id
     
     def _session_exists(self, session_id: str) -> bool:
@@ -206,7 +213,7 @@ class DocumentAssistant:
         """
         Add a new document to the retriever.
         """
-        from src.retrieval import Document
+        from retrieval import Document
         
         doc = Document(
             doc_id=doc_id,

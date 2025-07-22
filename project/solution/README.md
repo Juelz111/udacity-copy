@@ -13,32 +13,9 @@ This project implements LangGraph document assistant/agent that demonstrates:
 
 ## Architecture
 
-
-```mermaid
-graph TD
-    A[User Input] --> B[Intent Classifier]
-    B --> C{Route Decision}
-    C -->|Q&A| D[Q&A Agent]
-    C -->|Summarization| E[Summary Agent️]
-    C -->|Calculation| F[Calculator Agent]
-    
-    D --> G[Memory Update]
-    E --> G
-    F --> G
-    
-    G --> H[Response]
-    
-    I[Document Retriever️] --> D
-    I --> E
-    I --> F
-    
-    J[Tool Logger] --> D
-    J --> E  
-    J --> F
-```
+![](./docs/langgraph_agent_architecture.png)
 
 ## Project Structure
-
 ```
 doc_assistant_project/
 ├── src/
@@ -46,12 +23,12 @@ doc_assistant_project/
 │   ├── retrieval.py      # Document retrieval
 │   ├── tools.py          # Agent tools
 │   ├── prompts.py        # Prompt templates
-│   ├── workflow.py       # LangGraph workflow
-│   └── agent.py          # Main agent
-├── sessions/            # Saved conversation sessions
-├── main.py              # Entry point
-├── requirements.txt     # Dependencies
-└── README.md           # This file
+│   ├── agent.py          # LangGraph workflow
+│   └── assistant.py      # Main agent
+├── sessions/             # Saved conversation sessions
+├── main.py               # Entry point
+├── requirements.txt      # Dependencies
+└── README.md             # This file
 ```
 
 ## Getting Started
@@ -64,7 +41,7 @@ doc_assistant_project/
 
 1. Clone the repository:
 ```bash
-cd /Users/gp/GolangProjects/doc_assistant_project
+cd <repository_path>
 ```
 
 2. Create a virtual environment:

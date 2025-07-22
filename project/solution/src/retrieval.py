@@ -2,7 +2,7 @@ import json
 from typing import List, Dict, Any, Optional, Tuple
 from dataclasses import dataclass
 import re
-from src.schemas import DocumentChunk
+from schemas import DocumentChunk
 
 
 @dataclass
